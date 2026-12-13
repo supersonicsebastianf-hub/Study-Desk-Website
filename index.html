@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <meta name="description" content="Download StudyDesk 1.0 for Windows, a calm desktop study planner for keeping assignments, goals, and focus time organized.">
+  <title>StudyDesk — Make study time count</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15243b;
+      --muted: #65748b;
+      --blue: #3867e8;
+      --blue-dark: #244fc7;
+      --line: #e4e9f1;
+      --paper: #fff;
+      --wash: #f7f8fb;
+      --mint: #e6f5ee;
+      --shadow: 0 18px 55px rgba(30, 52, 91, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -.035em; font-size: 1.18rem; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: white; border-radius: 11px; background: linear-gradient(145deg, #5284ff, #315bd2); box-shadow: 0 5px 12px #3867e83b; }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .nav { display: flex; gap: 28px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--blue); }
+    .nav .nav-cta { color: var(--blue); font-weight: 700; }
+    .ad-slot {
+      display: grid; place-items: center;
+      min-height: 96px; margin: 4px auto 28px;
+      border: 1px dashed #cbd4e1; border-radius: 13px;
+      background: rgba(255,255,255,.54); color: #8a96a8;
+      font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    }
+    /* Keep ad slots empty until an AdSense account and approved ad unit are available. */
+    .ad-slot--wide { min-height: 112px; }
+    .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.03fr .97fr; gap: 44px; align-items: center; padding: 63px 65px; border: 1px solid #e8edf5; border-radius: 26px; background: var(--paper); box-shadow: var(--shadow); }
+    .hero::before { content: ""; position: absolute; width: 430px; height: 430px; border-radius: 50%; right: -130px; top: -200px; background: radial-gradient(circle, #eaf0ff 0, #f7f9ff 58%, transparent 70%); pointer-events: none; }
+    .hero-copy, .preview { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: .77rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #4e82ff; box-shadow: 0 0 0 4px #e8efff; }
+    h1 { max-width: 480px; margin: 17px 0 17px; font-size: clamp(2.65rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.065em; }
+    .lead { max-width: 460px; margin: 0 0 28px; color: var(--muted); font-size: 1.07rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border-radius: 12px; text-decoration: none; font-weight: 700; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button:focus-visible, a:focus-visible { outline: 3px solid #8baaff; outline-offset: 3px; }
+    .button-primary { color: #fff; background: var(--blue); box-shadow: 0 9px 20px #3867e83d; }
+    .button-primary:hover { background: var(--blue-dark); box-shadow: 0 12px 24px #3867e850; }
+    .button-secondary { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .button svg { width: 18px; height: 18px; }
+    .download-note { margin: 13px 0 0; color: #8290a3; font-size: .8rem; }
+    .preview { display: flex; justify-content: center; }
+    .app-window { width: min(100%, 380px); min-height: 312px; overflow: hidden; border: 1px solid #e5eaf2; border-radius: 18px; background: #fbfcfe; box-shadow: 0 25px 55px #1b31551a; transform: rotate(1.2deg); }
+    .window-head { display: flex; height: 43px; align-items: center; gap: 6px; padding: 0 15px; border-bottom: 1px solid #edf0f5; background: white; }
+    .window-head i { width: 7px; height: 7px; border-radius: 50%; background: #dfe5ed; }
+    .window-title { margin-left: 7px; color: #8190a4; font-size: .68rem; font-weight: 650; }
+    .window-body { display: grid; grid-template-columns: 73px 1fr; min-height: 269px; }
+    .side-rail { display: flex; flex-direction: column; gap: 14px; align-items: center; padding: 17px 9px; border-right: 1px solid #edf0f5; background: #fff; }
+    .rail-logo { width: 23px; height: 23px; margin-bottom: 4px; border-radius: 7px; background: linear-gradient(145deg, #6f99ff, #3867e8); }
+    .rail-line { width: 37px; height: 8px; border-radius: 8px; background: #eef1f6; }
+    .rail-line.active { background: #e2eaff; }
+    .dashboard { padding: 20px 19px; }
+    .dash-greeting { margin: 0 0 4px; font-size: .76rem; font-weight: 750; }
+    .dash-date { color: #8b98a9; font-size: .58rem; }
+    .progress-card { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; padding: 13px; border: 1px solid #edf0f5; border-radius: 11px; background: #fff; }
+    .progress-label { color: #8390a3; font-size: .58rem; }
+    .progress-value { margin-top: 3px; font-size: .96rem; font-weight: 750; }
+    .ring { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(#527af0 0 68%, #edf1f8 68% 100%); }
+    .ring::after { content: ""; width: 30px; height: 30px; border-radius: 50%; background: white; }
+    .task-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 17px 0 8px; font-size: .65rem; font-weight: 750; }
+    .task-heading span:last-child { color: #8b98a9; font-size: .54rem; font-weight: 550; }
+    .task { display: flex; align-items: center; gap: 9px; margin-top: 7px; padding: 9px; border: 1px solid #edf0f5; border-radius: 9px; background: #fff; }
+    .check { width: 12px; height: 12px; border: 1.5px solid #cbd4e1; border-radius: 4px; }
+    .check.done { border-color: #4d7cf0; background: #4d7cf0; box-shadow: inset 0 0 0 2px white; }
+    .task-text { font-size: .59rem; font-weight: 650; }
+    .task-sub { margin-top: 2px; color: #98a3b2; font-size: .51rem; }
+    .section { padding: 75px 0 4px; }
+    .section-head { max-width: 580px; margin: 0 auto 31px; text-align: center; }
+    .section-kicker { color: var(--blue); font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 9px 0 9px; font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.12; letter-spacing: -.045em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { min-height: 175px; padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
+    .feature-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: #edf2ff; color: var(--blue); }
+    .feature-icon svg { width: 19px; height: 19px; }
+    .feature h3 { margin: 16px 0 5px; font-size: 1rem; letter-spacing: -.02em; }
+    .feature p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .privacy { display: flex; align-items: center; gap: 18px; margin: 68px 0 54px; padding: 23px 27px; border: 1px solid #d8ebdf; border-radius: 16px; background: #f3faf6; }
+    .privacy-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--mint); color: #31805b; }
+    .privacy-icon svg { width: 20px; height: 20px; }
+    .privacy h3 { margin: 0 0 3px; font-size: .98rem; }
+    .privacy p { margin: 0; color: #63786d; font-size: .87rem; }
+    .bottom-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 64px; padding: 31px 35px; border-radius: 18px; background: #182a48; color: white; }
+    .bottom-cta h2 { margin: 0 0 5px; font-size: 1.55rem; }
+    .bottom-cta p { margin: 0; color: #bdc8da; font-size: .9rem; }
+    .bottom-cta .button { flex: 0 0 auto; color: var(--blue-dark); background: white; }
+    footer { border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner { display: flex; min-height: 77px; align-items: center; justify-content: space-between; gap: 16px; color: #8190a4; font-size: .78rem; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--blue); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 45px 35px; }
+      .hero-copy { max-width: 600px; }
+      .preview { justify-content: flex-start; }
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .topbar { height: 67px; }
+      .nav { gap: 14px; font-size: .82rem; }
+      .nav a:first-child { display: none; }
+      .ad-slot { min-height: 76px; margin-bottom: 18px; }
+      .hero { padding: 35px 23px 28px; border-radius: 20px; }
+      h1 { font-size: 2.8rem; }
+      .lead { font-size: .98rem; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .button { width: 100%; }
+      .app-window { min-height: 285px; }
+      .window-body { min-height: 242px; }
+      .section { padding-top: 60px; }
+      .privacy { align-items: flex-start; margin: 48px 0 40px; padding: 19px; }
+      .bottom-cta { align-items: flex-start; flex-direction: column; margin-bottom: 45px; padding: 26px 23px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 17px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="StudyDesk home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.75h7.2L18 8.6v10.65H7V4.75Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 4.9v4h3.8M9.5 12.4h6M9.5 15.7h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <span>StudyDesk</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#download" class="nav-cta">Download <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Google AdSense placement: insert approved responsive ad unit here. -->
+    <div class="ad-slot ad-slot--wide" aria-label="Advertisement space">Advertisement</div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Study planner for Windows</span>
+        <h1 id="hero-title">Make study time count.</h1>
+        <p class="lead">A quieter place to plan your work, keep track of goals, and give focused study sessions your full attention.</p>
+        <div class="actions" id="download">
+          <a class="button button-primary" href="StudyDesk.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.75v10.5m0 0 4-4m-4 4-4-4M5 16.5v3.75h14V16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download for Windows
+          </a>
+          <a class="button button-secondary" href="#features">Explore features</a>
+        </div>
+        <p class="download-note">Version 1.0 &nbsp;·&nbsp; Windows PC &nbsp;·&nbsp; 31.2 MB ZIP</p>
+      </div>
+      <div class="preview" aria-label="StudyDesk dashboard preview">
+        <div class="app-window">
+          <div class="window-head"><i></i><i></i><i></i><span class="window-title">StudyDesk · My workspace</span></div>
+          <div class="window-body">
+            <div class="side-rail" aria-hidden="true"><span class="rail-logo"></span><span class="rail-line active"></span><span class="rail-line"></span><span class="rail-line"></span><span class="rail-line"></span></div>
+            <div class="dashboard">
+              <p class="dash-greeting">Good afternoon</p><span class="dash-date">A little progress goes a long way.</span>
+              <div class="progress-card"><div><div class="progress-label">Weekly study goal</div><div class="progress-value">4.5 <span style="font-size:.58rem;font-weight:550;color:#8b98a9">/ 6 hours</span></div></div><span class="ring" aria-hidden="true"></span></div>
+              <div class="task-heading"><span>Today's focus</span><span>2 of 3 complete</span></div>
+              <div class="task"><span class="check done"></span><div><div class="task-text">Review biology notes</div><div class="task-sub">Completed</div></div></div>
+              <div class="task"><span class="check"></span><div><div class="task-text">Finish history outline</div><div class="task-sub">45 min · Due today</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <span class="section-kicker">A little more focus</span>
+        <h2 id="features-title">Your study routine, in one place.</h2>
+        <p>Simple tools to help make the next step feel manageable.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6.5h14M5 12h14M5 17.5h9M3.75 6.5h.01M3.75 12h.01M3.75 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Plan your tasks</h3><p>Keep assignments and study plans organized so you can focus on what comes next.</p></article>
+        <article class="feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.25 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Focus in sessions</h3><p>Set aside focused time for a subject and keep your study progress moving.</p></article>
+        <article class="feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V9.5m7 9.5V5m7 14v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.75 19.25h16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>See your progress</h3><p>Check in on your goals and get a clearer picture of the effort you put in.</p></article>
+      </div>
+    </section>
+
+    <!-- Google AdSense placement: insert another responsive unit here if desired. -->
+    <div class="ad-slot" aria-label="Advertisement space">Advertisement</div>
+
+    <aside class="privacy">
+      <span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6v5.2c0 4.2-2.8 7.7-7 9.3-4.2-1.6-7-5.1-7-9.3V6l7-2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><h3>Your study data stays on your PC</h3><p>StudyDesk keeps its database and backups in your Windows user folder. No account is needed to get started.</p></div>
+    </aside>
+
+    <section class="bottom-cta" aria-labelledby="cta-title">
+      <div><h2 id="cta-title">Ready for a calmer study day?</h2><p>Download StudyDesk 1.0 and set up your workspace in a few clicks.</p></div>
+      <a class="button" href="StudyDesk.zip" download>Get StudyDesk <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 StudyDesk. All rights reserved.</span>
+      <span class="footer-links"><a href="StudyDesk.zip">Download</a><a href="https://www.google.com/adsense/start/" target="_blank" rel="noopener noreferrer">Ad information</a></span>
+    </div>
+  </footer>
+</body>
+</html>
